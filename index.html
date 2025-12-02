@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик питания на октябрь 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .budget-info {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #4299e1;
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border: none;
+            flex: 1;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .week-card {
+            border-top: 4px solid #e53e3e;
+        }
+
+        .shopping-card {
+            border-top: 4px solid #38a169;
+        }
+
+        .menu-card {
+            border-top: 4px solid #d69e2e;
+        }
+
+        .recipe-card {
+            border-top: 4px solid #ed8936;
+        }
+
+        h2 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        h3 {
+            color: #4a5568;
+            margin: 15px 0 10px 0;
+        }
+
+        .time-badge {
+            background: #4299e1;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .product-list {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .amount {
+            color: #2b6cb0;
+            font-weight: 600;
+        }
+
+        .total {
+            background: #bee3f8;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .menu-day {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .menu-day:hover {
+            background: #edf2f7;
+        }
+
+        .day-header {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .recipe-details {
+            display: none;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 3px solid #ed8936;
+        }
+
+        .ingredients-list, .instructions-list {
+            margin: 10px 0;
+        }
+
+        .ingredients-list li, .instructions-list li {
+            margin: 5px 0;
+            padding-left: 5px;
+        }
+
+        .tech-tip {
+            background: #fffaf0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 5px 0;
+            font-size: 0.9em;
+            border-left: 3px solid #dd6b20;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            margin: 20px;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .recipe-tags {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .advice {
+            background: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Планировщик питания на октябрь 2025</h1>
+            <div class="budget-info">
+                <h3>💰 Бюджет: 19 200 рублей</h3>
+                <p>🎯 Цель: уложиться в 19 200 рублей, используя аэрогриль Sakura и блендер</p>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('recipes')">👨‍🍳 Рецепты</button>
+            <button class="tab" onclick="openTab('shopping')">🛒 Покупки</button>
+            <button class="tab" onclick="openTab('menu')">📅 Меню</button>
+            <button class="tab" onclick="openTab('weeks')">🗓️ Недели</button>
+            <button class="tab" onclick="openTab('advice')">💡 Советы</button>
+        </div>
+
+        <!-- Вкладка Рецепты -->
+        <div id="recipes" class="tab-content active">
+            <h2>👨‍🍳 Популярные рецепты с инструкциями</h2>
+            <div class="cards" id="recipes-container">
+                <!-- Рецепты добавляются через JavaScript -->
+            </div>
+        </div>
+
+        <!-- Вкладка Покупки -->
+        <div id="shopping" class="tab-content">
+            <h2>🏪 Базовая закупка на месяц (1 октября)</h2>
+            <p>Эти продукты растянутся на весь октябрь (~3 000-3 500 руб.)</p>
+            
+            <div class="product-list">
+                <div class="product-item"><span>Гречка</span><span class="amount">1 кг</span></div>
+                <div class="product-item"><span>Рис</span><span class="amount">1 кг</span></div>
+                <div class="product-item"><span>Овсяные хлопья</span><span class="amount">500 г</span></div>
+                <div class="product-item"><span>Макароны (разные)</span><span class="amount">3-4 пачки</span></div>
+                <div class="product-item"><span>Мука</span><span class="amount">1 кг</span></div>
+                <div class="product-item"><span>Сахар</span><span class="amount">1 кг</span></div>
+                <div class="product-item"><span>Масло растительное</span><span class="amount">1 л</span></div>
+                <div class="product-item"><span>Соль</span><span class="amount">1 кг</span></div>
+                <div class="product-item"><span>Чай</span><span class="amount">200 г</span></div>
+                <div class="product-item"><span>Специи (перец, паприка, травы)</span><span class="amount">100 г каждого</span></div>
+                <div class="product-item"><span>Томатная паста</span><span class="amount">2 банки</span></div>
+                <div class="product-item"><span>Тунец консервированный</span><span class="amount">3 банки</span></div>
+                <div class="product-item"><span>Кукуруза консервированная</span><span class="amount">2 банки</span></div>
+                <div class="product-item"><span>Овощные смеси замороженные</span><span class="amount">2 упаковки</span></div>
+            </div>
+
+            <h3>📊 Сводная таблица бюджета на октябрь 2025</h3>
+            <table>
+                <tr>
+                    <th>Неделя</th>
+                    <th>Период</th>
+                    <th>Бюджет</th>
+                    <th>Остаток</th>
+                </tr>
+                <tr>
+                    <td>Неделя 0</td>
+                    <td>1-5 октября</td>
+                    <td>3 500 руб.</td>
+                    <td>15 700 руб.</td>
+                </tr>
+                <tr>
+                    <td>Неделя 1</td>
+                    <td>6-12 октября</td>
+                    <td>4 500 руб.</td>
+                    <td>11 200 руб.</td>
+                </tr>
+                <tr>
+                    <td>Неделя 2</td>
+                    <td>13-19 октября</td>
+                    <td>4 500 руб.</td>
+                    <td>6 700 руб.</td>
+                </tr>
+                <tr>
+                    <td>Неделя 3</td>
+                    <td>20-26 октября</td>
+                    <td>4 000 руб.</td>
+                    <td>2 700 руб.</td>
+                </tr>
+                <tr>
+                    <td>Неделя 4</td>
+                    <td>27-31 октября</td>
+                    <td>2 700 руб.</td>
+                    <td>0 руб.</td>
+                </tr>
+                <tr style="background: #f0fff4;">
+                    <td><strong>ИТОГО</strong></td>
+                    <td><strong>Весь октябрь</strong></td>
+                    <td><strong>19 200 руб.</strong></td>
+                    <td><strong>0 руб.</strong></td>
+                </tr>
+            </table>
+        </div>
+
+              <!-- Вкладка Меню -->
+        <div id="menu" class="tab-content">
+            <h2>🍳 Полное меню на октябрь 2025</h2>
+            
+            <!-- Неделя 0: 1-5 октября -->
+            <h3>📅 Неделя 0: 1-5 октября</h3>
+            <div class="menu-day" onclick="showDayMenu('Среда 1 октября', ['🍎 Завтрак: Овсянка с яблоком', '🍲 Обед: Щи из свежей капусты (варим на 2 дня)', '🍗 Ужин: Куриные бедра в аэрогриле + рис'])">
+                <div class="day-header">Среда 1 октября</div>
+                <p>🍎 Завтрак: Овсянка с яблоком</p>
+                <p>🍲 Обед: Щи из свежей капусты (варим на 2 дня)</p>
+                <p>🍗 Ужин: Куриные бедра в аэрогриле + рис</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Четверг 2 октября', ['🍌 Завтрак: Творог с бананом', '🍲 Обед: Щи (второй день)', '🍔 Ужин: Котлеты из фарша в аэрогриле + гречка'])">
+                <div class="day-header">Четверг 2 октября</div>
+                <p>🍌 Завтрак: Творог с бананом</p>
+                <p>🍲 Обед: Щи (второй день)</p>
+                <p>🍔 Ужин: Котлеты из фарша в аэрогриле + гречка</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Пятница 3 октября', ['🧀 Завтрак: Омлет с сыром в аэрогриле', '🍝 Обед: Макароны с тунцом и кукурузой', '🥗 Ужин: Котлеты + салат из капусты'])">
+                <div class="day-header">Пятница 3 октября</div>
+                <p>🧀 Завтрак: Омлет с сыром в аэрогриле</p>
+                <p>🍝 Обед: Макароны с тунцом и кукурузой</p>
+                <p>🥗 Ужин: Котлеты + салат из капусты</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Суббота 4 октября', ['🥤 Завтрак: Смузи (банан + кефир + овсянка)', '🥦 Обед: Суп-пюре из цветной капусты', '🍟 Ужин: Курица с картошкой в аэрогриле'])">
+                <div class="day-header">Суббота 4 октября</div>
+                <p>🥤 Завтрак: Смузи (банан + кефир + овсянка)</p>
+                <p>🥦 Обед: Суп-пюре из цветной капусты</p>
+                <p>🍟 Ужин: Курица с картошкой в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Воскресенье 5 октября', ['🍳 Завтрак: Яичница с помидорами', '🍽️ Обед: "Остатки дня" (доедаем всё из холодильника)', '🥒 Ужин: Легкий салат из огурца и яйца'])">
+                <div class="day-header">Воскресенье 5 октября</div>
+                <p>🍳 Завтрак: Яичница с помидорами</p>
+                <p>🍽️ Обед: "Остатки дня" (доедаем всё из холодильника)</p>
+                <p>🥒 Ужин: Легкий салат из огурца и яйца</p>
+            </div>
+
+            <!-- Неделя 1: 6-12 октября -->
+            <h3>📅 Неделя 1: 6-12 октября</h3>
+            <div class="menu-day" onclick="showDayMenu('Понедельник 6 октября', ['🥣 Завтрак: Гречневая каша с молоком', '🍛 Обед: Плов с курицей (готовим на 2 дня)', '🥩 Ужин: Запеченная свинина с овощами в аэрогриле'])">
+                <div class="day-header">Понедельник 6 октября</div>
+                <p>🥣 Завтрак: Гречневая каша с молоком</p>
+                <p>🍛 Обед: Плов с курицей (готовим на 2 дня)</p>
+                <p>🥩 Ужин: Запеченная свинина с овощами в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Вторник 7 октября', ['🍎 Завтрак: Овсянка с яблоком и корицей', '🍛 Обед: Плов (второй день)', '🐟 Ужин: Рыба в аэрогриле с брокколи на пару'])">
+                <div class="day-header">Вторник 7 октября</div>
+                <p>🍎 Завтрак: Овсянка с яблоком и корицей</p>
+                <p>🍛 Обед: Плов (второй день)</p>
+                <p>🐟 Ужин: Рыба в аэрогриле с брокколи на пару</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Среда 8 октября', ['🥚 Завтрак: Омлет с помидорами и зеленью', '🍲 Обед: Куриный суп с вермишелью', '🍗 Ужин: Куриные крылья в медово-соевом соусе в аэрогриле'])">
+                <div class="day-header">Среда 8 октября</div>
+                <p>🥚 Завтрак: Омлет с помидорами и зеленью</p>
+                <p>🍲 Обед: Куриный суп с вермишелью</p>
+                <p>🍗 Ужин: Куриные крылья в медово-соевом соусе в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Четверг 9 октября', ['🥤 Завтрак: Смузи с овсянкой и ягодами', '🍲 Обед: Куриный суп (второй день)', '🥔 Ужин: Картофель с сыром и зеленью в аэрогриле'])">
+                <div class="day-header">Четверг 9 октября</div>
+                <p>🥤 Завтрак: Смузи с овсянкой и ягодами</p>
+                <p>🍲 Обед: Куриный суп (второй день)</p>
+                <p>🥔 Ужин: Картофель с сыром и зеленью в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Пятница 10 октября', ['🍌 Завтрак: Творог с бананом и медом', '🥗 Обед: Салат Цезарь с курицей', '🍆 Ужин: Овощная запеканка с сыром в аэрогриле'])">
+                <div class="day-header">Пятница 10 октября</div>
+                <p>🍌 Завтрак: Творог с бананом и медом</p>
+                <p>🥗 Обед: Салат Цезарь с курицей</p>
+                <p>🍆 Ужин: Овощная запеканка с сыром в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Суббота 11 октября', ['🥞 Завтрак: Блинчики с творогом', '🍕 Обед: Пицца на лаваше в аэрогриле', '🍲 Ужин: Тыквенный суп-пюре с гренками'])">
+                <div class="day-header">Суббота 11 октября</div>
+                <p>🥞 Завтрак: Блинчики с творогом</p>
+                <p>🍕 Обед: Пицца на лаваше в аэрогриле</p>
+                <p>🍲 Ужин: Тыквенный суп-пюре с гренками</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Воскресенье 12 октября', ['🍳 Завтрак: Яичница с беконом', '🍽️ Обед: "Остатки дня"', '🥒 Ужин: Легкий греческий салат'])">
+                <div class="day-header">Воскресенье 12 октября</div>
+                <p>🍳 Завтрак: Яичница с беконом</p>
+                <p>🍽️ Обед: "Остатки дня"</p>
+                <p>🥒 Ужин: Легкий греческий салат</p>
+            </div>
+
+            <!-- Неделя 2: 13-19 октября -->
+            <h3>📅 Неделя 2: 13-19 октября</h3>
+            <div class="menu-day" onclick="showDayMenu('Понедельник 13 октября', ['🥣 Завтрак: Рисовая каша с изюмом', '🍲 Обед: Борщ со сметаной (готовим на 2 дня)', '🐔 Ужин: Куриная печень в сметанном соусе'])">
+                <div class="day-header">Понедельник 13 октября</div>
+                <p>🥣 Завтрак: Рисовая каша с изюмом</p>
+                <p>🍲 Обед: Борщ со сметаной (готовим на 2 дня)</p>
+                <p>🐔 Ужин: Куриная печень в сметанном соусе</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Вторник 14 октября', ['🍎 Завтрак: Овсянка с яблоком и орехами', '🍲 Обед: Борщ (второй день)', '🐟 Ужин: Скумбрия, запеченная с овощами в аэрогриле'])">
+                <div class="day-header">Вторник 14 октября</div>
+                <p>🍎 Завтрак: Овсянка с яблоком и орехами</p>
+                <p>🍲 Обед: Борщ (второй день)</p>
+                <p>🐟 Ужин: Скумбрия, запеченная с овощами в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Среда 15 октября', ['🥚 Завтрак: Омлет с сыром и грибами', '🍜 Обед: Гречневая лапша с овощами', '🍔 Ужин: Фрикадельки в томатном соусе'])">
+                <div class="day-header">Среда 15 октября</div>
+                <p>🥚 Завтрак: Омлет с сыром и грибами</p>
+                <p>🍜 Обед: Гречневая лапша с овощами</p>
+                <p>🍔 Ужин: Фрикадельки в томатном соусе</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Четверг 16 октября', ['🥤 Завтрак: Смузи с киви и шпинатом', '🍛 Обед: Плов с овощами', '🍆 Ужин: Баклажаны с сыром в аэрогриле'])">
+                <div class="day-header">Четверг 16 октября</div>
+                <p>🥤 Завтрак: Смузи с киви и шпинатом</p>
+                <p>🍛 Обед: Плов с овощами</p>
+                <p>🍆 Ужин: Баклажаны с сыром в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Пятница 17 октября', ['🍌 Завтрак: Творожная запеканка в аэрогриле', '🥣 Обед: Крем-суп из шампиньонов', '🥔 Ужин: Картофельные дольки с травами в аэрогриле'])">
+                <div class="day-header">Пятница 17 октября</div>
+                <p>🍌 Завтрак: Творожная запеканка в аэрогриле</p>
+                <p>🥣 Обед: Крем-суп из шампиньонов</p>
+                <p>🥔 Ужин: Картофельные дольки с травами в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Суббота 18 октября', ['🥞 Завтрак: Сырники со сметаной', '🥪 Обед: Сэндвичи с тунцом и яйцом', '🍲 Ужин: Овощное рагу с мясом'])">
+                <div class="day-header">Суббота 18 октября</div>
+                <p>🥞 Завтрак: Сырники со сметаной</p>
+                <p>🥪 Обед: Сэндвичи с тунцом и яйцом</p>
+                <p>🍲 Ужин: Овощное рагу с мясом</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Воскресенье 19 октября', ['🍳 Завтрак: Яичница с помидорами и базиликом', '🍽️ Обед: "Остатки дня"', '🥗 Ужин: Салат из свежих овощей с фетой'])">
+                <div class="day-header">Воскресенье 19 октября</div>
+                <p>🍳 Завтрак: Яичница с помидорами и базиликом</p>
+                <p>🍽️ Обед: "Остатки дня"</p>
+                <p>🥗 Ужин: Салат из свежих овощей с фетой</p>
+            </div>
+
+            <!-- Неделя 3: 20-26 октября -->
+            <h3>📅 Неделя 3: 20-26 октября</h3>
+            <div class="menu-day" onclick="showDayMenu('Понедельник 20 октября', ['🥣 Завтрак: Пшенная каша с тыквой', '🍲 Обед: Свекольник (холодный или горячий)', '🍗 Ужин: Куриные голени в аэрогриле с перловкой'])">
+                <div class="day-header">Понедельник 20 октября</div>
+                <p>🥣 Завтрак: Пшенная каша с тыквой</p>
+                <p>🍲 Обед: Свекольник (холодный или горячий)</p>
+                <p>🍗 Ужин: Куриные голени в аэрогриле с перловкой</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Вторник 21 октября', ['🍎 Завтрак: Овсянка с грушей', '🥣 Обед: Картофельный суп с гренками', '🐟 Ужин: Рыбные котлеты с картофельным пюре'])">
+                <div class="day-header">Вторник 21 октября</div>
+                <p>🍎 Завтрак: Овсянка с грушей</p>
+                <p>🥣 Обед: Картофельный суп с гренками</p>
+                <p>🐟 Ужин: Рыбные котлеты с картофельным пюре</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Среда 22 октября', ['🥚 Завтрак: Омлет с зеленым горошком', '🍝 Обед: Макароны по-флотски', '🥦 Ужин: Овощная запеканка в аэрогриле'])">
+                <div class="day-header">Среда 22 октября</div>
+                <p>🥚 Завтрак: Омлет с зеленым горошком</p>
+                <p>🍝 Обед: Макароны по-флотски</p>
+                <p>🥦 Ужин: Овощная запеканка в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Четверг 23 октября', ['🥤 Завтрак: Смузи с бананом и какао', '🍲 Обед: Щи из кислой капусты', '🥚 Ужин: Омлет с помидорами и сыром'])">
+                <div class="day-header">Четверг 23 октября</div>
+                <p>🥤 Завтрак: Смузи с бананом и какао</p>
+                <p>🍲 Обед: Щи из кислой капусты</p>
+                <p>🥚 Ужин: Омлет с помидорами и сыром</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Пятница 24 октября', ['🍌 Завтрак: Творог с вареньем', '🥔 Обед: Жареная картошка с яйцом и луком', '🥗 Ужин: Салат из свеклы с чесноком'])">
+                <div class="day-header">Пятница 24 октября</div>
+                <p>🍌 Завтрак: Творог с вареньем</p>
+                <p>🥔 Обед: Жареная картошка с яйцом и луком</p>
+                <p>🥗 Ужин: Салат из свеклы с чесноком</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Суббота 25 октября', ['🥞 Завтрак: Ленивые вареники из творога', '🍲 Обед: Суп-пюре из чечевицы', '🥒 Ужин: Фаршированные кабачки'])">
+                <div class="day-header">Суббота 25 октября</div>
+                <p>🥞 Завтрак: Ленивые вареники из творога</p>
+                <p>🍲 Обед: Суп-пюре из чечевицы</p>
+                <p>🥒 Ужин: Фаршированные кабачки</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Воскресенье 26 октября', ['🍳 Завтрак: Яичница с колбасой', '🍽️ Обед: "Остатки дня"', '🌭 Ужин: Тушеная капуста с сосисками'])">
+                <div class="day-header">Воскресенье 26 октября</div>
+                <p>🍳 Завтрак: Яичница с колбасой</p>
+                <p>🍽️ Обед: "Остатки дня"</p>
+                <p>🌭 Ужин: Тушеная капуста с сосисками</p>
+            </div>
+
+            <!-- Неделя 4: 27-31 октября -->
+            <h3>📅 Неделя 4: 27-31 октября</h3>
+            <div class="menu-day" onclick="showDayMenu('Понедельник 27 октября', ['🥣 Завтрак: Овсяная каша с сухофруктами', '🍲 Обед: Суп из консервированной рыбы', '❤️ Ужин: Тушеные куриные сердечки с гречей'])">
+                <div class="day-header">Понедельник 27 октября</div>
+                <p>🥣 Завтрак: Овсяная каша с сухофруктами</p>
+                <p>🍲 Обед: Суп из консервированной рыбы</p>
+                <p>❤️ Ужин: Тушеные куриные сердечки с гречей</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Вторник 28 октября', ['🍌 Завтрак: Творожная масса с зеленью', '🍝 Обед: Макароны с яйцом и сыром', '🥔 Ужин: Картофель, запеченный в аэрогриле'])">
+                <div class="day-header">Вторник 28 октября</div>
+                <p>🍌 Завтрак: Творожная масса с зеленью</p>
+                <p>🍝 Обед: Макароны с яйцом и сыром</p>
+                <p>🥔 Ужин: Картофель, запеченный в аэрогриле</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Среда 29 октября', ['🥚 Завтрак: Яйца вкрутую с тостами', '🍚 Обед: Гречневая каша с тушенкой', '🥒 Ужин: Овощные оладьи (кабачок+морковь)'])">
+                <div class="day-header">Среда 29 октября</div>
+                <p>🥚 Завтрак: Яйца вкрутую с тостами</p>
+                <p>🍚 Обед: Гречневая каша с тушенкой</p>
+                <p>🥒 Ужин: Овощные оладьи (кабачок+морковь)</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Четверг 30 октября', ['🥣 Завтрак: Манная каша с вареньем', '🍚 Обед: Рисовая каша с маслом', '🍳 Ужин: Яичница "рататуй" с остатками овощей'])">
+                <div class="day-header">Четверг 30 октября</div>
+                <p>🥣 Завтрак: Манная каша с вареньем</p>
+                <p>🍚 Обед: Рисовая каша с маслом</p>
+                <p>🍳 Ужин: Яичница "рататуй" с остатками овощей</p>
+            </div>
+
+            <div class="menu-day" onclick="showDayMenu('Пятница 31 октября', ['🥤 Завтрак: Смузи (простой - кефир+банан+овсянка)', '🍲 Обед: "Финальный суп" из всех остатков', '🥪 Ужин: Бутерброды с паштетом'])">
+                <div class="day-header">Пятница 31 октября</div>
+                <p>🥤 Завтрак: Смузи (простой - кефир+банан+овсянка)</p>
+                <p>🍲 Обед: "Финальный суп" из всех остатков</p>
+                <p>🥪 Ужин: Бутерброды с паштетом</p>
+            </div>
+        </div>
+
+        <!-- Вкладка Недели -->
+        <div id="weeks" class="tab-content">
+            <div class="cards">
+                <!-- Неделя 0 -->
+                <div class="card week-card">
+                    <h2>📅 Неделя 0: 1-5 октября</h2>
+                    <p><strong>Бюджет: 3 500 руб.</strong></p>
+                    
+                    <h3>🛒 Список покупок (1 октября):</h3>
+                    <div class="product-list">
+                        <div class="product-item"><span>Куриные бедра</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Фарш свино-говяжий</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Картофель</span><span class="amount">2 кг</span></div>
+                        <div class="product-item"><span>Морковь</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Капуста</span><span class="amount">1 шт</span></div>
+                        <div class="product-item"><span>Яблоки</span><span class="amount">1.5 кг</span></div>
+                        <div class="product-item"><span>Бананы</span><span class="amount">1.5 кг</span></div>
+                        <div class="product-item"><span>Яйца</span><span class="amount">10 шт</span></div>
+                        <div class="product-item"><span>Молоко</span><span class="amount">1 л</span></div>
+                        <div class="product-item"><span>Творог</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Сыр</span><span class="amount">200 г</span></div>
+                        <div class="total">Итого: ~3 500 руб.</div>
+                    </div>
+                </div>
+
+                <!-- Неделя 1 -->
+                <div class="card week-card">
+                    <h2>📅 Неделя 1: 6-12 октября</h2>
+                    <p><strong>Бюджет: 4 500 руб.</strong></p>
+                    
+                    <h3>🛒 Список покупок (6 октября):</h3>
+                    <div class="product-list">
+                        <div class="product-item"><span>Куриное филе</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Свинина на гуляш</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Филе рыбы</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Помидоры</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Огурцы</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Брокколи</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Бананы</span><span class="amount">1.5 кг</span></div>
+                        <div class="product-item"><span>Апельсины</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Йогурты</span><span class="amount">4 шт</span></div>
+                        <div class="product-item"><span>Сливки для супа</span><span class="amount">200 мл</span></div>
+                        <div class="total">Итого: ~4 500 руб.</div>
+                    </div>
+                </div>
+
+                <!-- Неделя 2 -->
+                <div class="card week-card">
+                    <h2>📅 Неделя 2: 13-19 октября</h2>
+                    <p><strong>Бюджет: 4 500 руб.</strong></p>
+                    
+                    <h3>🛒 Список покупок (13 октября):</h3>
+                    <div class="product-list">
+                        <div class="product-item"><span>Фарш</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Куриная печень</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Скумбрия</span><span class="amount">2 шт</span></div>
+                        <div class="product-item"><span>Кабачки</span><span class="amount">2 шт</span></div>
+                        <div class="product-item"><span>Баклажаны</span><span class="amount">2 шт</span></div>
+                        <div class="product-item"><span>Цветная капуста</span><span class="amount">1 шт</span></div>
+                        <div class="product-item"><span>Гранат</span><span class="amount">2 шт</span></div>
+                        <div class="product-item"><span>Груши</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Сливки</span><span class="amount">200 мл</span></div>
+                        <div class="product-item"><span>Сыр фета</span><span class="amount">200 г</span></div>
+                        <div class="total">Итого: ~4 500 руб.</div>
+                    </div>
+                </div>
+
+                <!-- Неделя 3 -->
+                <div class="card week-card">
+                    <h2>📅 Неделя 3: 20-26 октября</h2>
+                    <p><strong>Бюджет: 4 000 руб.</strong></p>
+                    
+                    <h3>🛒 Список покупок (20 октября):</h3>
+                    <div class="product-list">
+                        <div class="product-item"><span>Куриные голени</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Консервы рыбные</span><span class="amount">3 банки</span></div>
+                        <div class="product-item"><span>Свекла</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Капуста</span><span class="amount">1 шт</span></div>
+                        <div class="product-item"><span>Яблоки</span><span class="amount">2 кг</span></div>
+                        <div class="product-item"><span>Бананы</span><span class="amount">1.5 кг</span></div>
+                        <div class="product-item"><span>Яйца</span><span class="amount">20 шт</span></div>
+                        <div class="product-item"><span>Перловка</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Пшено</span><span class="amount">400 г</span></div>
+                        <div class="product-item"><span>Сухофрукты</span><span class="amount">300 г</span></div>
+                        <div class="total">Итого: ~4 000 руб.</div>
+                    </div>
+                </div>
+
+                <!-- Неделя 4 -->
+                <div class="card week-card">
+                    <h2>📅 Неделя 4: 27-31 октября</h2>
+                    <p><strong>Бюджет: 2 700 руб.</strong></p>
+                    
+                    <h3>🛒 Список покупок (27 октября):</h3>
+                    <div class="product-list">
+                        <div class="product-item"><span>Куриные сердечки</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Килька в томате</span><span class="amount">2 банки</span></div>
+                        <div class="product-item"><span>Лук</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Морковь</span><span class="amount">500 г</span></div>
+                        <div class="product-item"><span>Капуста</span><span class="amount">0.5 шт</span></div>
+                        <div class="product-item"><span>Яблоки</span><span class="amount">1 кг</span></div>
+                        <div class="product-item"><span>Яйца</span><span class="amount">10 шт</span></div>
+                        <div class="product-item"><span>Кефир</span><span class="amount">1 л</span></div>
+                        <div class="product-item"><span>Овсяные хлопья</span><span class="amount">500 г</span></div>
+                        <div class="total">Итого: ~2 700 руб.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладка Советы -->
+        <div id="advice" class="tab-content">
+            <div class="advice">
+                <h2>💡 Важные советы по экономии и приготовлению</h2>
+                <ul>
+                    <li>🛒 <strong>Покупайте сезонные овощи и фрукты</strong> - они дешевле и вкуснее</li>
+                    <li>🔥 <strong>Используйте аэрогриль максимально</strong> - готовка без масла, разогрев, выпечка</li>
+                    <li>🧊 <strong>Замораживайте хлеб и часть продуктов</strong> - ничего не пропадет</li>
+                    <li>📱 <strong>Ведите учет трат в приложении</strong> - контролируйте бюджет</li>
+                    <li>🍲 <strong>Готовьте с запасом на 2-3 дня</strong> - экономия времени и энергии</li>
+                    <li>🚫 <strong>Не ходите в магазин голодным</strong> - избегайте импульсных покупок</li>
+                    <li>🥘 <strong>Используйте блендер для супов-пюре</strong> - быстро и полезно</li>
+                    <li>📅 <strong>Планируйте меню на неделю вперед</strong> - покупайте только нужное</li>
+                    <li>🌱 <strong>Готовьте вегетарианские блюда 1-2 раза в неделю</strong> - экономия на мясе</li>
+                </ul>
+            </div>
+
+            <div class="advice">
+                <h2>⚡ Советы по использованию техники</h2>
+                <ul>
+                    <li>🎛️ <strong>Аэрогриль Sakura SA-7684BK</strong> - используйте 8 программ для разных блюд</li>
+                    <li>⏱️ <strong>Таймер и сенсорное управление</strong> - точная настройка времени приготовления</li>
+                    <li>🍗 <strong>Режим "Мясо"</strong> - идеален для курицы и рыбы (200°C, 25-30 мин)</li>
+                    <li>🥦 <strong>Режим "Овощи"</strong> - для здорового приготовления (180°C, 15-20 мин)</li>
+                    <li>🍞 <strong>Режим "Выпечка"</strong> - для гренок и маленьких пирогов (160°C, 10-15 мин)</li>
+                    <li>🌀 <strong>Блендер для супов-пюре</strong> - взбивайте горячие супы осторожно</li>
+                    <li>🥤 <strong>Режим "Смузи"</strong> - для быстрых и полезных завтраков</li>
+                    <li>🍔 <strong>Измельчение фарша</strong> - используйте блендер для однородной консистенции</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для рецепта -->
+    <div class="modal" id="recipe-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // База данных рецептов
+        const recipes = [
+            {
+                id: 1,
+                name: "Куриные бедра в аэрогриле",
+                time: "35 мин",
+                difficulty: "легко",
+                ingredients: [
+                    "4 куриных бедра",
+                    "2 ст.л. оливкового масла",
+                    "1 ч.л. паприки",
+                    "1 ч.л. чесночного порошка",
+                    "соль, перец по вкусу"
+                ],
+                instructions: [
+                    "Куриные бедра промыть и обсушить",
+                    "Смешать все специи с маслом",
+                    "Натереть бедра маринадом со всех сторон",
+                    "Выложить в аэрогриль на решетку",
+                    "Готовить при 200°C 25-30 минут до золотистой корочки"
+                ],
+                tips: [
+                    "Аэрогриль: режим 'Мясо' или 200°C 25-30 мин",
+                    "Переверните бедра через 15 минут для равномерного приготовления",
+                    "Подавайте с рисом или овощами"
+                ]
+            },
+            {
+                id: 2,
+                name: "Суп-пюре из брокколи",
+                time: "25 мин",
+                difficulty: "легко",
+                ingredients: [
+                    "1 головка брокколи",
+                    "1 картофелина",
+                    "1 луковица",
+                    "500 мл овощного бульона",
+                    "100 мл сливок",
+                    "соль, перец, мускатный орех"
+                ],
+                instructions: [
+                    "Овощи почистить и нарезать кубиками",
+                    "Варить в бульоне 15 минут до мягкости",
+                    "Измельчить блендером до однородности",
+                    "Добавить сливки и специи",
+                    "Прогреть еще 2-3 минуты"
+                ],
+                tips: [
+                    "Блендер: используйте режим 'Супы-пюре'",
+                    "Для диетического варианта замените сливки на молоко",
+                    "Подавайте с гренками из аэрогриля"
+                ]
+            },
+            {
+                id: 3,
+                name: "Котлеты из фарша в аэрогриле",
+                time: "30 мин",
+                difficulty: "средне",
+                ingredients: [
+                    "500 г фарша",
+                    "1 луковица",
+                    "1 яйцо",
+                    "2 ломтика хлеба",
+                    "50 мл молока",
+                    "соль, перец, специи"
+                ],
+                instructions: [
+                    "Хлеб замочить в молоке",
+                    "Лук измельчить в блендере",
+                    "Смешать фарш, лук, яйцо и размоченный хлеб",
+                    "Сформировать котлеты",
+                    "Готовить в аэрогриле 20-25 минут при 180°C"
+                ],
+                tips: [
+                    "Блендер: режим 'Измельчение' для лука",
+                    "Аэрогриль: 180°C 20-25 мин, переверните через 10 мин",
+                    "Для хрустящей корочки смажьте котлеты маслом"
+                ]
+            },
+            {
+                id: 4,
+                name: "Овощная запеканка в аэрогриле",
+                time: "40 мин",
+                difficulty: "легко",
+                ingredients: [
+                    "2 кабачка",
+                    "2 картофелины",
+                    "1 баклажан",
+                    "2 помидора",
+                    "150 г сыра",
+                    "2 яйца",
+                    "100 мл сметаны"
+                ],
+                instructions: [
+                    "Овощи нарезать тонкими кружками",
+                    "Выложить слоями в форму для аэрогриля",
+                    "Смешать яйца со сметаной и специями",
+                    "Залить овощную смесь",
+                    "Посыпать сыром и готовить 30 минут при 180°C"
+                ],
+                tips: [
+                    "Аэрогриль: режим 'Выпечка' 180°C 30-35 мин",
+                    "Можно добавить курицу или фарш для сытности",
+                    "Подавайте со свежей зеленью"
+                ]
+            },
+                 {
+                id: 5,
+                name: "Смузи для завтрака",
+                time: "5 мин",
+                difficulty: "очень легко",
+                ingredients: [
+                    "1 банан",
+                    "100 г замороженных ягод",
+                    "150 мл йогурта",
+                    "50 мл молока",
+                    "1 ст.л. овсяных хлопьев",
+                    "мед по вкусу"
+                ],
+                instructions: [
+                    "Все ингредиенты поместить в блендер",
+                    "Измельчать на высокой скорости 1-2 минуты",
+                    "Проверить консистенцию",
+                    "При необходимости добавить молоко",
+                    "Перелить в стакан и подавать сразу"
+                ],
+                tips: [
+                    "Блендер: режим 'Смузи' или максимальная скорость",
+                    "Замороженные ягоды не требуют разморозки",
+                    "Для протеинового варианта добавьте творог"
+                ]
+            },
+            {
+                id: 6,
+                name: "Рыба в аэрогриле с овощами",
+                time: "20 мин",
+                difficulty: "легко",
+                ingredients: [
+                    "2 филе белой рыбы",
+                    "1 цуккини",
+                    "1 болгарский перец",
+                    "1 лимон",
+                    "оливковое масло",
+                    "свежие травы"
+                ],
+                instructions: [
+                    "Рыбу посолить, поперчить, сбрызнуть лимоном",
+                    "Овощи нарезать крупными кусками",
+                    "Выложить все на решетку аэрогриля",
+                    "Готовить 15-18 минут при 190°C",
+                    "Подавать с дольками лимона"
+                ],
+                tips: [
+                    "Аэрогриль: 190°C 15-18 мин для рыбы",
+                    "Овощи готовятся одновременно с рыбой",
+                    "Идеально подходит для филе трески или дорадо"
+                ]
+            }
+        ];
+
+        // Функция для отображения рецептов
+        function renderRecipes() {
+            const container = document.getElementById('recipes-container');
+            
+            recipes.forEach(recipe => {
+                const recipeCard = document.createElement('div');
+                recipeCard.className = 'card recipe-card';
+                recipeCard.onclick = () => openRecipeModal(recipe);
+                
+                recipeCard.innerHTML = `
+                    <h2>${recipe.name} <span class="time-badge">⏱️ ${recipe.time}</span></h2>
+                    <div class="recipe-tags">
+                        <span class="tag">${recipe.difficulty}</span>
+                        <span class="tag">🍽️ ${recipe.ingredients.length} ингредиентов</span>
+                    </div>
+                    <p><strong>Ингредиенты:</strong> ${recipe.ingredients.slice(0, 3).join(', ')}...</p>
+                    <div class="tech-tip">${getRandomTip(recipe)}</div>
+                `;
+                
+                container.appendChild(recipeCard);
+            });
+        }
+
+        // Функция для получения случайного совета по технике
+        function getRandomTip(recipe) {
+            const tips = recipe.tips;
+            return tips[Math.floor(Math.random() * tips.length)];
+        }
+
+        // Функция для открытия модального окна с рецептом
+        function openRecipeModal(recipe) {
+            const modal = document.getElementById('recipe-modal');
+            const content = document.getElementById('modal-content');
+            
+            const cookingTime = calculateCookingTime(recipe);
+            
+            content.innerHTML = `
+                <h2>${recipe.name}</h2>
+                <div class="recipe-tags">
+                    <span class="tag">⏱️ ${recipe.time}</span>
+                    <span class="tag">📊 ${recipe.difficulty}</span>
+                    <span class="tag">🍽️ ${recipe.ingredients.length} ингредиентов</span>
+                </div>
+                
+                <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>🕒 Время приготовления:</strong><br>
+                    • ${cookingTime.preparation}<br>
+                    • ${cookingTime.cooking}<br>
+                    • ${cookingTime.total}
+                </div>
+                
+                <h3>🥬 Ингредиенты:</h3>
+                <ul class="ingredients-list">
+                    ${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                </ul>
+                
+                <h3>👨‍🍳 Инструкция по приготовлению:</h3>
+                <ol class="instructions-list">
+                    ${recipe.instructions.map((step, index) => `<li>${step}</li>`).join('')}
+                </ol>
+                
+                <h3>💡 Советы по использованию техники:</h3>
+                <div class="tech-tips">
+                    ${recipe.tips.map(tip => `<div class="tech-tip">${tip}</div>`).join('')}
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f0fff4; border-radius: 8px;">
+                    <strong>📝 Полезные заметки:</strong>
+                    <p>• Время приготовления указано примерно</p>
+                    <p>• Температура и время могут отличаться в зависимости от модели аэрогриля</p>
+                    <p>• Всегда проверяйте готовность мяса и рыбы</p>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal() {
+            document.getElementById('recipe-modal').style.display = 'none';
+        }
+
+        // Функция для переключения вкладок
+        function openTab(tabName) {
+            // Скрыть все вкладки
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Убрать активный класс со всех кнопок
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Показать выбранную вкладку и активировать кнопку
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Функция для показа меню дня
+            // Функция для показа меню дня с деталями
+        function showDayMenu(dayName, meals) {
+            const modal = document.getElementById('recipe-modal');
+            const content = document.getElementById('modal-content');
+            
+            // Определяем неделю по дате
+            const dayNumber = parseInt(dayName.split(' ')[1]);
+            let weekNumber = '0';
+            if (dayNumber >= 6 && dayNumber <= 12) weekNumber = '1';
+            else if (dayNumber >= 13 && dayNumber <= 19) weekNumber = '2';
+            else if (dayNumber >= 20 && dayNumber <= 26) weekNumber = '3';
+            else if (dayNumber >= 27) weekNumber = '4';
+            
+            content.innerHTML = `
+                <h2>${dayName} (Неделя ${weekNumber})</h2>
+                <div style="background: #f0f4ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <strong>🍽️ Меню на день:</strong><br>
+                    ${meals.map(meal => `• ${meal}`).join('<br>')}
+                </div>
+                
+                <h3>💡 Советы по приготовлению:</h3>
+                <div class="tech-tips">
+                    <div class="tech-tip">⏰ Готовьте с запасом на 2-3 дня для экономии времени</div>
+                    <div class="tech-tip">🔥 Используйте аэрогриль для одновременного приготовления нескольких блюд</div>
+                    <div class="tech-tip">🥡 Остатки ужина можно использовать для обеда на следующий день</div>
+                    ${dayName.includes('Остатки') ? '<div class="tech-tip">♻️ Это день экономии - используйте все остатки из холодильника</div>' : ''}
+                </div>
+                
+                <h3>🛒 Что понадобится:</h3>
+                <ul class="ingredients-list">
+                    <li>Продукты из базовой закупки месяца</li>
+                    <li>Свежие овощи и фрукты по сезону</li>
+                    <li>Молочные продукты недельной закупки</li>
+                    <li>Свежая зелень и специи</li>
+                </ul>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f0fff4; border-radius: 8px;">
+                    <strong>📋 План действий:</strong>
+                    <p>• Утром приготовить завтрак (15-20 минут)</p>
+                    <p>• В обед разогреть приготовленное заранее или сделать быстрое блюдо</p>
+                    <p>• Вечером приготовить ужин (30-40 минут с использованием аэрогриля)</p>
+                    <p>• Одновременно подготовить ингредиенты на завтра</p>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        // Дополнительная функция для расчета времени приготовления
+        function calculateCookingTime(recipe) {
+            const time = parseInt(recipe.time.replace(' мин', ''));
+            const prepTime = Math.floor(time * 0.3);
+            return {
+                preparation: `${prepTime} минут подготовка`,
+                cooking: `${time} минут готовка`,
+                total: `${time + prepTime} минут всего`
+            };
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('recipe-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            renderRecipes();
+            
+            // Добавляем обработчики для карточек меню
+            document.querySelectorAll('.menu-day').forEach(day => {
+                day.style.cursor = 'pointer';
+            });
+        });
+
+        // Функция для создания списка покупок
+        function generateShoppingList() {
+            const shoppingList = {
+                'Базовые продукты': [
+                    'Гречка 1 кг',
+                    'Рис 1 кг', 
+                    'Овсяные хлопья 500 г',
+                    'Макароны 3-4 пачки',
+                    'Мука 1 кг',
+                    'Сахар 1 кг',
+                    'Масло растительное 1 л',
+                    'Соль 1 кг',
+                    'Чай 200 г',
+                    'Специи (перец, паприка, травы)'
+                ],
+                'Овощи и фрукты': [
+                    'Картофель 5-6 кг',
+                    'Морковь 2-3 кг',
+                    'Лук 3-4 кг',
+                    'Капуста 2-3 шт',
+                    'Помидоры 2-3 кг',
+                    'Огурцы 2-3 кг',
+                    'Яблоки 5-6 кг',
+                    'Бананы 5-6 кг',
+                    'Сезонные фрукты'
+                ],
+                'Мясо и рыба': [
+                    'Куриные бедра 1 кг',
+                    'Куриное филе 500 г',
+                    'Фарш 1 кг',
+                    'Рыба 1-1.5 кг',
+                    'Куриная печень 400 г'
+                ],
+                'Молочные продукты': [
+                    'Молоко 4-5 л',
+                    'Яйца 60 шт',
+                    'Творог 1-1.5 кг',
+                    'Сыр 600-800 г',
+                    'Йогурты 8-10 шт',
+                    'Сметана 400-500 г'
+                ]
+            };
+            
+            return shoppingList;
+        }
+
+        // Функция для расчета экономии
+        function calculateSavings() {
+            const dailyBudget = 29200 / 31; // 942 руб/день
+            const plannedDaily = 19200 / 31; // 619 руб/день
+            const savings = dailyBudget - plannedDaily;
+            
+            return {
+                dailyBudget: Math.round(dailyBudget),
+                plannedDaily: Math.round(plannedDaily),
+                savings: Math.round(savings),
+                monthlySavings: Math.round(savings * 31)
+            };
+        }
+
+        // Показываем расчет экономии при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const savings = calculateSavings();
+            console.log(`Экономия: ${savings.savings} руб/день, ${savings.monthlySavings} руб/месяц`);
+        });
+    </script>
+</body>
+</html>
